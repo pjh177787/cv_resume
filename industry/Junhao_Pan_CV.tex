@@ -1,0 +1,118 @@
+% Junhao Pan -- Industry CV (2 pages)
+% Rebuilt Dec 2026 from CV_long source. Compile: pdflatex Junhao_Pan_CV.tex (twice)
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.6in,top=0.5in,bottom=0.5in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{1F4E79}
+\pagestyle{empty}
+\linespread{0.95}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\renewcommand{\section}[1]{\vspace{0.65em}{\sffamily\bfseries\small\color{accent}\uppercase{#1}}\par\vspace{0.12em}{\color{accent}\rule{\textwidth}{0.6pt}}\par\vspace{0.35em}}
+
+\newcommand{\role}[4]{%
+  \textbf{#1} \hfill #2\\%
+  \textit{#3} \hfill \textit{#4}\par\vspace{0.1em}}
+\newcommand{\bstart}{\begin{itemize}\setlength{\leftmargin}{1.15em}\setlength{\itemsep}{0.08em}\setlength{\topsep}{0.05em}\setlength{\parsep}{0pt}\renewcommand{\labelitemi}{\textbullet}}
+\newcommand{\bstop}{\end{itemize}\vspace{0.22em}}
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\bfseries\LARGE Junhao Pan}\\[0.25em]
+  {\small Redmond, WA \;\textbar\;
+   \href{mailto:pan.junhao@hotmail.com}{pan.junhao@hotmail.com} \;\textbar\;
+   \href{https://www.linkedin.com/in/jhpan/}{linkedin.com/in/jhpan} \;\textbar\;
+   \href{https://github.com/pjh177787}{github.com/pjh177787}}\\[0.15em]
+  {\small\textit{AI Hardware Architect --- HW/SW co-design for LLM and edge-AI accelerators}}
+\end{center}
+\vspace{-0.4em}
+
+\section{Summary}
+UIUC ECE PhD (Dec 2026) and AI Hardware Architect building an FPGA-based LLM accelerator for frontier open-source models, working from the compiler down. Background spans accelerator architecture, HLS tooling that beat Vitis HLS by $>$30\% on latency, and quantized-inference research (452 citations, h-index 9; FracBNN, FPGA 2021). Interested in AI accelerator / computer architecture, ML systems, and low-latency inference hardware.
+
+\section{Experience}
+
+\role{ElastixAI}{May 2025 -- Present}{AI Hardware Architect}{}
+\bstart
+  \item Design and build an LLM accelerator serving frontier open-source models on FPGA, owning hardware architecture and contributing compiler work --- a compiler-down flow where model requirements drive the datapath, memory hierarchy, and scheduling.
+  \item Use an agentic design fleet for architecture exploration and implementation, with FPGA as the fast-iteration vehicle; this makes day-0 support for new frontier models practical.
+  \item Land new model features within a day of release, then optimize latency/throughput iteratively against real workloads.
+\bstop
+
+\role{Inspirit IoT}{Jun 2022 -- Aug 2024}{Software Engineer (HLS Tooling)}{Champaign, IL}
+\bstart
+  \item Core contributor to Xcelo, an industrial high-level synthesis (HLS) tool generating FPGA-targeted Verilog; validated on PolyBench and CHStone suites.
+  \item Doubled tool performance by adding automated optimizations --- loop unrolling, resource sharing, and memory partitioning --- driven by design-space analysis rather than manual pragmas.
+  \item Beat Xilinx Vitis HLS by over 30\% in latency and cycle count at comparable resource utilization on benchmark designs.
+  \item Migrated the codebase from LLVM 4 to LLVM 6, modernizing the IR pipeline the optimizations run on.
+\bstop
+
+\role{Microsoft}{Jun 2019 -- Aug 2019}{Software Engineer Intern}{Shanghai, China}
+\bstart
+  \item Built cloud AI solutions for enterprise clients (Azure Kubernetes Service, Cognitive Services, IoT Hub) for factory monitoring and manufacturing-efficiency improvement.
+  \item Designed a logistics sorting system combining edge object detection with cloud data management.
+\bstop
+
+\role{Xilinx, Inc.}{Jun 2017 -- Aug 2017}{Software Engineer Intern / XUP Lab Assistant}{Shanghai, China}
+\bstart
+  \item Developed interactive FPGA demos for the Xilinx APAC Conference (Singapore) and PYNQ-based lab materials and book chapters for the Xilinx University Program curriculum.
+\bstop
+
+\textbf{Founder, Nekonapu Labs LLC} --- personal research lab: NekoAIE (NPU LLM inference), NekoHLS (modern agentic HLS), NekoCAT (computer-aided crypto trading).\par\vspace{0.15em}
+\textbf{CEO/CTO, PhinD} --- PhD-level job-matching platform for early-career researchers.
+
+\section{Education}
+\role{University of Illinois Urbana-Champaign}{2019 -- Dec 2026}{Ph.D., Electrical \& Computer Engineering}{}
+\bstart
+  \item Dissertation: \textit{Hardware/Software Co-Design for Efficient Edge AI Systems Across Model and Platform Modalities}. Advisor: Deming Chen.
+  \item Research affiliations: IBM-Illinois Discovery Accelerator Institute, AMD-Xilinx Center of Excellence, C-NICE, C3SR.
+\bstop
+\role{University of Illinois Urbana-Champaign}{2015 -- 2019}{B.S., Computer Engineering}{}
+\bstart
+  \item Thesis: \textit{A Method for Faster Non-unit Stride Convolution in Deep Neural Networks}.
+\bstop
+
+\section{Selected Projects}
+\bstart
+  \item \textbf{llm.aie} --- LLM inference mapping on AMD AI Engine NPUs, extended to Intel, Qualcomm, and Apple client NPUs; prompt-chunk-size selection measurably improves prefill latency on Intel NPUs. Submitted to ISCA 2027.
+  \item \textbf{MoE on FPGA (2024)} --- first ILP-based design-space exploration of Switch Transformer inference on FPGA; parameterized-quantization matmul IPs (dataflow SIMD + systolic array, two-level cache) with DSP double-pumping: $>$3$\times$ speedup at $>$100$\times$ lower resource use vs.\ prior work (INT8).
+  \item \textbf{FracBNN (FPGA 2021)} --- binary neural networks with fractional activations and a dedicated ultra-high-SIMD, fully pipelined FPGA accelerator; Best Paper candidate, 186 citations.
+  \item \textbf{HiKonv (ASP-DAC 2022)} --- quantized convolution with bit-wise computation management; theoretical throughput bounds for arbitrary bitwidths; $>$600 FPS on a resource-constrained embedded FPGA.
+  \item \textbf{Winograd, non-unit stride (ASP-DAC 2021, first author)} --- decomposed Winograd convolution cutting overhead 3--8$\times$ vs.\ traditional Winograd; validated on ResNet/AlexNet layers on FPGA.
+\bstop
+
+\section{Selected Publications}
+{\small 452 citations, h-index 9 (Google Scholar). Full list on request.\par\vspace{0.2em}}
+\bstart
+  \item J. Jia, Z. Yuan, \textbf{J. Pan}, P. McNamara, D. Chen, ``Decision-Making Behavior Evaluation Framework for LLMs under Uncertain Context,'' \textit{NeurIPS 2024} (100 citations); follow-up on LLM strategic reasoning, \textit{NeurIPS 2026}.
+  \item Y. Zhang, \textbf{J. Pan}, X. Liu, H. Chen, D. Chen, Z. Zhang, ``FracBNN: Accurate and FPGA-Efficient Binary Neural Networks with Fractional Activations,'' \textit{FPGA 2021} \textbf{(Best Paper Candidate)}.
+  \item X. Zhang, Y. Li, \textbf{J. Pan}, D. Chen, ``Algorithm/Accelerator Co-Design and Co-Search for Edge AI,'' \textit{IEEE TCAS-II}, 2022.
+  \item X. Liu, Y. Chen, \textbf{J. Pan}, et al., ``HiKonv: High Throughput Quantized Convolution With Novel Bit-wise Management and Computation,'' \textit{ASP-DAC 2022}.
+  \item \textbf{J. Pan}, Z. Yuan, X. Zhang, D. Chen, ``YouHome System and Dataset: Making Your Home Know You Better,'' \textit{iSES 2022} (first author).
+  \item W. Ren, \textbf{J. Pan}, D. Chen, ``AccGuard: Secure and Trusted Computation on Remote FPGA Accelerators,'' \textit{iSES 2021}.
+  \item \textbf{J. Pan}, D. Chen, ``Accelerate Non-unit Stride Convolutions with Winograd Algorithms,'' \textit{ASP-DAC 2021} (first author).
+\bstop
+
+\section{Awards \& Service}
+\bstart
+  \item \textbf{DAC System Design Contest 2021: 2nd place of 25 teams worldwide (team lead)} --- quantized object detection on embedded FPGA, $>$3$\times$ FPS vs.\ prior-year solution. AI/ML in 5G Challenge: 6th place (team lead), 15$\times$ smaller model at baseline accuracy.
+  \item Founding Head TA, ECE 479 Cognitive Computing and IoT (2023--2024): developed most of the course --- labs, homework, lectures --- as it converted from the ECE 498 elective; TA for ECE 498 and ECE 425.
+  \item Reviewer: ICCAD, FCCM, FPGA, ACM TRETS.
+\bstop
+
+\section{Skills}
+\bstart
+  \item \textbf{Architecture \& hardware:} AI/ML accelerator architecture, HW/SW co-design, FPGA design \& optimization (HLS, place-and-route, latency/throughput/power), RTL (Verilog/SystemVerilog), SoC design, AMD AI Engine / client NPUs, quantization \& pruning, neural architecture search.
+  \item \textbf{Software \& tools:} Python, C/C++, LLVM, PyTorch, CUDA, OpenCL; AMD Vivado/Vitis HLS, Intel Quartus; Docker, Kubernetes, Azure/AWS/GCP.
+  \item \textbf{Work authorization:} U.S. permanent resident.
+\bstop
+
+\end{document}
