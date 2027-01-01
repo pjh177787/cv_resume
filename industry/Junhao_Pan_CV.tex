@@ -11,16 +11,16 @@
 
 \definecolor{accent}{HTML}{1F4E79}
 \pagestyle{empty}
-\linespread{0.95}
+\linespread{0.93}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0pt}
 
-\renewcommand{\section}[1]{\vspace{0.65em}{\sffamily\bfseries\small\color{accent}\uppercase{#1}}\par\vspace{0.12em}{\color{accent}\rule{\textwidth}{0.6pt}}\par\vspace{0.35em}}
+\renewcommand{\section}[1]{\vspace{0.5em}{\sffamily\bfseries\small\color{accent}\uppercase{#1}}\par\vspace{0.12em}{\color{accent}\rule{\textwidth}{0.6pt}}\par\vspace{0.35em}}
 
 \newcommand{\role}[4]{%
   \textbf{#1} \hfill #2\\%
   \textit{#3} \hfill \textit{#4}\par\vspace{0.1em}}
-\newcommand{\bstart}{\begin{itemize}\setlength{\leftmargin}{1.15em}\setlength{\itemsep}{0.08em}\setlength{\topsep}{0.05em}\setlength{\parsep}{0pt}\renewcommand{\labelitemi}{\textbullet}}
+\newcommand{\bstart}{\begin{itemize}\setlength{\leftmargin}{1.15em}\setlength{\itemsep}{0.04em}\setlength{\topsep}{0.05em}\setlength{\parsep}{0pt}\renewcommand{\labelitemi}{\textbullet}}
 \newcommand{\bstop}{\end{itemize}\vspace{0.22em}}
 
 \begin{document}
@@ -36,13 +36,13 @@
 \vspace{-0.4em}
 
 \section{Summary}
-UIUC ECE PhD (Dec 2026) and AI Hardware Architect building an FPGA-based LLM accelerator for frontier open-source models, working from the compiler down. Background spans accelerator architecture, HLS tooling that beat Vitis HLS by $>$30\% on latency, and quantized-inference research (452 citations, h-index 9; FracBNN, FPGA 2021). Interested in AI accelerator / computer architecture, ML systems, and low-latency inference hardware.
+UIUC ECE PhD (Dec 2026) and AI Hardware Architect at ElastixAI, building an FPGA-based LLM accelerator for frontier open-source models from the compiler down. My throughline is HW/SW co-design for efficient inference, from push-button HLS tooling that achieved 21.7$\times$ lower geomean latency than default Vitis HLS on PolyBench to quantized accelerators such as FracBNN (452 citations, h-index 9). Interested in AI accelerator / computer architecture, ML systems, and low-latency inference hardware.
 
 \section{Experience}
 
 \role{ElastixAI}{May 2025 -- Present}{AI Hardware Architect}{}
 \bstart
-  \item Design and build an LLM accelerator serving frontier open-source models on FPGA, owning hardware architecture and contributing compiler work --- a compiler-down flow where model requirements drive the datapath, memory hierarchy, and scheduling.
+  \item Joined ElastixAI as its first hardware architect; helped take its reconfigurable inference processor from simulated performance projections to live hosted serving of frontier open-source models, owning hardware architecture and contributing compiler work in a compiler-down flow.
   \item Use an agentic design fleet for architecture exploration and implementation, with FPGA as the fast-iteration vehicle; this makes day-0 support for new frontier models practical.
   \item Land new model features within a day of release, then optimize latency/throughput iteratively against real workloads.
 \bstop
@@ -51,7 +51,7 @@ UIUC ECE PhD (Dec 2026) and AI Hardware Architect building an FPGA-based LLM acc
 \bstart
   \item Core contributor to Xcelo, an industrial high-level synthesis (HLS) tool generating FPGA-targeted Verilog; validated on PolyBench and CHStone suites.
   \item Doubled tool performance by adding automated optimizations --- loop unrolling, resource sharing, and memory partitioning --- driven by design-space analysis rather than manual pragmas.
-  \item Beat Xilinx Vitis HLS by over 30\% in latency and cycle count at comparable resource utilization on benchmark designs.
+  \item No pragmas, default settings both sides: geomean 21.7$\times$ lower latency than Vitis HLS 2024.2 on 30 PolyBench kernels and 4.6$\times$ on 12 CHStone kernels (Alveo V80), trading FPGA area for latency.
   \item Migrated the codebase from LLVM 4 to LLVM 6, modernizing the IR pipeline the optimizations run on.
 \bstop
 
